@@ -37,6 +37,15 @@ after(async () => {
   await db.$pool.end();
 });
 
+describe('security headers', () => {
+  it('are sent with every response', async () => {
+    const response = await get('/nope');
+    assert.equal(response.headers.get('x-content-type-options'), 'nosniff');
+    assert.ok(response.headers.get('content-security-policy'));
+    assert.equal(response.headers.get('x-powered-by'), null);
+  });
+});
+
 describe('read routes', () => {
   const paths = [
     '/users', '/users/1', '/users/holds', '/users/holds/1', '/holds/1', '/events',
