@@ -51,6 +51,6 @@ app.use('/userHolds', userHoldsRT)
 
 
 // NO-ROUTE CATCH
-app.use("*", (req, res) => {
+app.use((req, res) => {
     res.status(404).send('Error: no such route found on Holding server. Try again.');
 });

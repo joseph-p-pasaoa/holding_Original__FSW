@@ -59,13 +59,14 @@ const getAlbumPhotos = async (req, res, next) => {
 
 const checkInputs = (req, res, next) => {
   let problems = [];
+  const { title, photo_url } = req.body ?? {}; // Express 5 leaves req.body unset without a body
   if (isNaN(req.params.album_id) || req.params.album_id < 1) {
     problems.push("album_id is invalid");
   }
-  if (!req.body.title || req.body.title.trim().length > 140) {
+  if (!title || title.trim().length > 140) {
     problems.push("title is missing or too long (140 chars max)");
   }
-  if (!req.body.photo_url) {
+  if (!photo_url) {
     problems.push("photo_url is missing");
   }
   if (problems[0]) {
