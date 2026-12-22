@@ -41,7 +41,8 @@ CREATE TABLE likes
 (
    like_id SERIAL PRIMARY KEY,
    liker_id INT REFERENCES users(user_id) ON DELETE CASCADE,
-   post_id INT REFERENCES posts(post_id) ON DELETE CASCADE
+   post_id INT REFERENCES posts(post_id) ON DELETE CASCADE,
+   UNIQUE (liker_id, post_id)
 );
 
 CREATE TABLE albums

@@ -51,6 +51,7 @@ router.post("/posts/:post_id/:liker_id", async (req, res) => {
     let insertQuery = `
     INSERT INTO likes (liker_id, post_id)
     VALUES($1, $2)
+    ON CONFLICT DO NOTHING
     `
     let addLike = await db.none(insertQuery, [likerId, postId])
     res.json({
