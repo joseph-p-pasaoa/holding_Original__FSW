@@ -55,24 +55,6 @@ const getHoldsWNames = async (req, res, next) => {
   }
 }
 
-const customMiddle = async (req, res) => {
-  try {
-    let response = await db.any("SELECT * FROM holds;");
-    res.json({
-      status: "success",
-      message: req.get('host') + req.originalUrl,
-      body: response
-    });
-  } catch (error) {
-    log(error);
-    res.status(500).json({
-      status: "fail",
-      message: "Error: something went wrong"
-    });
-  }
-}
-
-
 /* ROUTES */
 router.get("/userholds/:user_id", getHoldsWNames);
 
