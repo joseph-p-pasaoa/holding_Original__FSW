@@ -15,7 +15,8 @@ const userNotFound = () => {
 const userFound = async (userId) => {
     const response = await axios.get(`http://localhost:11000/sw/userholds/${userId}`);
     const holdId = response.data.body[0]?.hold_id ?? 999;
-    window.location.href = `../html/holds.html?user=${userId}&hold=${holdId}`
+    const params = new URLSearchParams({ user: userId, hold: holdId })
+    window.location.href = `../html/holds.html?${params}`
 }
 
 const tryAgain = () => {
