@@ -1,0 +1,84 @@
+/*
+API tests | HOLDING Web App
+Needs the seeded database: psql -f ../database/holding_db.sql
+*/
+
+
+const assert = require('node:assert/strict');
+const { once } = require('node:events');
+const { after, before, describe, it } = require('node:test');
+
+const app = require('./app.js');
+const db = require('./db.js');
+
+const newUser = { username: 'test_new_user', password: 'local-test-only', firstname: 'Test', lastname: 'User', age: 30 };
+const removeNewUser = () => db.none('DELETE FROM users WHERE username = $1', [newUser.username]);
+
+let server;
+let baseUrl;
+
+const get = (path) => fetch(`${baseUrl}${path}`);
+const post = (path, body) => fetch(`${baseUrl}${path}`, {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify(body)
+});
+
+before(async () => {
+  server = app.listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  baseUrl = `http://127.0.0.1:${server.address().port}`;
+  await removeNewUser();
+});
+
+after(async () => {
+  await removeNewUser();
+  server.close();
+  await db.$pool.end();
+});
+
+describe('read routes', () => {
+  const paths = [
+    '/users', '/users/1', '/users/holds', '/users/holds/1', '/holds/1', '/events',
+    '/comments', '/comments/posts/1', '/posts/1', '/likes/posts/1/2',
+    '/albums/1', '/photos/albums/1', '/sw/userholds/1', '/userHolds'
+  ];
+
+  for (const path of paths) {
+    it(`GET ${path} answers without any password`, async () => {
+      const response = await get(path);
+      const text = await response.text();
+      assert.equal(response.status, 200);
+      assert.doesNotMatch(text, /"password"|There was an error|All Errors/);
+    });
+  }
+
+  it('answers 404 for an unknown route', async () => {
+    const response = await get('/nope');
+    assert.equal(response.status, 404);
+  });
+});
+
+describe('logins', () => {
+  it('returns the user id for a correct password', async () => {
+    const response = await post('/users/login', { username: 'notsheik', password: 'Wisdom' });
+    assert.equal(response.status, 200);
+    assert.deepEqual((await response.json()).body, { user_id: 1 });
+  });
+
+  it('rejects a wrong password, an unknown user and missing fields', async () => {
+    for (const body of [{ username: 'notsheik', password: 'wrong' }, { username: 'nobody', password: 'x' }, {}]) {
+      const response = await post('/users/login', body);
+      assert.equal(response.status, 401);
+    }
+  });
+
+  it('registers a user once, stores a hash and lets them log in', async () => {
+    assert.equal((await post('/users', newUser)).status, 200);
+    assert.equal((await post('/users', newUser)).status, 409);
+
+    const { password } = await db.one('SELECT password FROM users WHERE username = $1', [newUser.username]);
+    assert.notEqual(password, newUser.password);
+    assert.equal((await post('/users/login', newUser)).status, 200);
+  });
+});
