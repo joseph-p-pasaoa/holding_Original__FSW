@@ -12,8 +12,10 @@ const userNotFound = () => {
     linkToNewUser.href = "../html/new-user.html"
 }
 
-const userFound = () => {
-    window.location.href = "../html/holds.html?user=3&hold=1"
+const userFound = async (userId) => {
+    const response = await axios.get(`http://localhost:11000/sw/userholds/${userId}`);
+    const holdId = response.data.body[0]?.hold_id ?? 999;
+    window.location.href = `../html/holds.html?user=${userId}&hold=${holdId}`
 }
 
 const tryAgain = () => {
@@ -36,18 +38,15 @@ const userCheck = async (event) => {
     event.preventDefault();
     const username = document.querySelector("#username").value 
     const password = document.querySelector("#password").value
-    let response = await axios.get(`http://localhost:11000/users/`);
-    let existingUsers = response.data.body
-    for (let user of existingUsers) {
-        if (!username || !password) {
-            return tryAgain();
-        } else if (username === user.username) {
-            if (password === user.password) {
-                return userFound()
-            }
-        }
+    if (!username || !password) {
+        return tryAgain();
     }
-    return userNotFound()
+    try {
+        const response = await axios.post(`http://localhost:11000/users/login`, { username, password });
+        return userFound(response.data.body.user_id)
+    } catch (err) {
+        return userNotFound()
+    }
 }
 
 const clearAlerts = () => {

@@ -9,13 +9,20 @@ const userNotFound = async () => {
     const firstname = document.querySelector("#firstname").value 
     const lastname = document.querySelector("#lastname").value
     const age = document.querySelector("#age").value
-    let response = await axios.post(`http://localhost:11000/users/`, {
-        username: username,
-        password: password,
-        firstname: firstname, 
-        lastname: lastname, 
-        age: age
-    });
+    try {
+        await axios.post(`http://localhost:11000/users/`, {
+            username: username,
+            password: password,
+            firstname: firstname,
+            lastname: lastname,
+            age: age
+        });
+    } catch (err) {
+        if (err.response?.status === 409) {
+            return userFound();
+        }
+        throw err;
+    }
     enterSite()
 }
 
@@ -65,43 +72,15 @@ const tryAgain = () => {
 
 const userCheck = async (event) => {
     event.preventDefault();
-    let counter = 0
     const username = document.querySelector("#username").value
     const firstname = document.querySelector("#firstname").value 
     const lastname = document.querySelector("#lastname").value
     const age = document.querySelector("#age").value
     const password = document.querySelector("#password").value
-    let response = await axios.get(`http://localhost:11000/users/`);
-    let existingUsers = response.data.body
-    for (let user of existingUsers) {
-        if (isNaN(age)){
-            return tryAgain();
-        }
-        if (!username || !lastname || !firstname || !age || !password) {
-            return tryAgain();
-        }
-        if (username === user.username) {
-            counter += 1
-        }
-        if (lastname === user.lastname) {
-            counter += 1
-        }
-        if (firstname === user.firstname) {
-            counter += 1
-        }
-        if (parseInt(age) === user.age) {
-            counter += 1
-        }
-        if (password === user.password) {
-            counter += 1
-        }
+    if (isNaN(age) || !username || !lastname || !firstname || !age || !password) {
+        return tryAgain();
     }
-    console.log(counter)
-    if (counter === 5) {
-        return userFound();
-    } else {
-        return userNotFound();
-    }
+    return userNotFound(); // registers, or reports a taken username
 }
 
 const clearAlerts = () => {
