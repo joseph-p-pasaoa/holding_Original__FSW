@@ -68,6 +68,27 @@ describe('read routes', () => {
   });
 });
 
+describe('likes', () => {
+  const likes = 'FROM likes WHERE liker_id = 1 AND post_id = 1';
+
+  it('counts one like per person on a post', async () => {
+    await post('/likes/posts/1/1', {});
+    await post('/likes/posts/1/1', {});
+
+    const { total } = await db.one(`SELECT count(*)::int AS total ${likes}`);
+    await db.none(`DELETE ${likes}`);
+    assert.equal(total, 1);
+  });
+});
+
+describe('holds', () => {
+  it('stores no hold password as plain text', async () => {
+    const rows = await db.any('SELECT password FROM holds');
+    assert.ok(rows.length > 0);
+    rows.forEach(({ password }) => assert.match(password, /^[0-9a-f]{32}:[0-9a-f]{128}$/));
+  });
+});
+
 describe('logins', () => {
   it('returns the user id for a correct password', async () => {
     const response = await post('/users/login', { username: 'notsheik', password: 'Wisdom' });
