@@ -14,6 +14,7 @@ const router = express.Router();
 // Database 
 const db = require('../db.js');
 const { USER_COLUMNS, HOLD_COLUMNS } = require('../columns.js');
+const { hashPassword, verifyPassword } = require('../passwords.js');
 
 
 /* MIDDLEWARE */
@@ -119,7 +120,7 @@ const addUser = async (req, res) => {
   INSERT INTO users(username, password, firstname, lastname, age)
   VALUES($1, $2, $3, $4, $5);
   `
-    await db.none(insertQuery, [username, password, firstname, lastname, age]);
+    await db.none(insertQuery, [username, await hashPassword(password), firstname, lastname, age]);
 
     res.json({
       body: { username, firstname, lastname, age },
@@ -136,7 +137,7 @@ const logIn = async (req, res) => {
   try {
     const { username, password } = req.body ?? {};
     const user = await findLogin(username);
-    if (!user || user.password !== password) {
+    if (!user || !(await verifyPassword(password, user.password))) {
       return res.status(401).json({
         status: "fail",
         message: "Error: wrong username or password"

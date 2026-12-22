@@ -13,7 +13,7 @@ CREATE TABLE users
 (
    user_id SERIAL PRIMARY KEY,
    username VARCHAR(16),
-   password VARCHAR(36),
+   password TEXT,
    firstname VARCHAR(36),
    lastname VARCHAR(36),
    age INT,
@@ -75,19 +75,31 @@ CREATE TABLE user_holds
 );
 
 /* SEED DATA */
+/* Demo logins for local use (fictional). The table stores only scrypt hashes.
+   notsheik / Wisdom
+   ElfWithSword / Courage
+   gerudoMaster / Power
+   NEIGH / nay nay
+   Super Mario / MamaMia
+   Player 2 / PlAyEr1
+   Toadstool / password
+   TheVeryBest / LkeNo1EvrWuz
+   StarGirl / TokaPeePee
+   RockMaster / J33lyD0nut
+*/
 INSERT INTO users
    (username, password, firstname, lastname, age, avatar)
 VALUES
-   ('notsheik', 'Wisdom', 'Zelda', 'Queensworth', 23, '../../database/photoDbSim/avatars/zelda by manreeree.jpg'),
-   ('ElfWithSword', 'Courage', 'Link', 'Masterswordsman', 19, '../../database/photoDbSim/avatars/Link Avatar.jpg'),
-   ('gerudoMaster', 'Power', 'Ganon', 'Dorf', 35, '../../database/photoDbSim/avatars/Ganon-Avatar1.jpeg'),
-   ('NEIGH', 'nay nay', 'Epona', 'Horse', 36, '../../database/photoDbSim/avatars/Epona-Avatar.png'),
-   ('Super Mario', 'MamaMia', 'Mario', 'Mario', 31, '../../database/photoDbSim/avatars/Mario-Avatar.jpg'),
-   ('Player 2', 'PlAyEr1', 'Luigi', 'Mario', 25, '../../database/photoDbSim/avatars/luigi-circle.jpg'),
-   ('Toadstool', 'password', 'Princess', 'Peach', 21, '../../database/photoDbSim/avatars/Peach-Avatar.jpg'),
-   ('TheVeryBest', 'LkeNo1EvrWuz', 'Ash', 'Ketchum', 14, '../../database/photoDbSim/avatars/Ash-Avatar.png'),
-   ('StarGirl', 'TokaPeePee', 'Misty', 'Mysterious', 15, '../../database/photoDbSim/avatars/Misty_Burnt_Bike.png'),
-   ('RockMaster', 'J33lyD0nut', 'Brock', 'Sampson', 19, '../../database/photoDbSim/avatars/brockcharacter.jpg');
+   ('notsheik', '8546be02374fe9082cd5aeabbcc77d2e:9c882e4a3651de04e4346c4d72b6aab2110eee4eb5a10f78591b0b57f76c182a863d946c2318563de0eb9f4d95a4f1291a58433ab7d5a5e66fa51ee2e7bdf8ca', 'Zelda', 'Queensworth', 23, '../../database/photoDbSim/avatars/zelda by manreeree.jpg'),
+   ('ElfWithSword', '61434280d79cc75df46c35d24559e807:ac12c20b142de0cf0ba87cdbee1e48e5802175359f058505a2849e04129a2e3b49189233d23b7105c5964f6f622749748e8ea8f42f05e09c6c3a2a3b7975571b', 'Link', 'Masterswordsman', 19, '../../database/photoDbSim/avatars/Link Avatar.jpg'),
+   ('gerudoMaster', '81d6d329d01ebdde77c6de3004980f4b:c367e1873a76416ff3661d4e788968d3b09a534171f167607768d28321a0065fe015e140e9e20a7b6d6d6840b65c0c9b232ca3a0856b46fe382c11e581e1934a', 'Ganon', 'Dorf', 35, '../../database/photoDbSim/avatars/Ganon-Avatar1.jpeg'),
+   ('NEIGH', '5bd638640acf50799ca0c398ae6ad28d:b37a28bff451e99597caa7e313e84d049327458ff09e3f5e010ec152a5079a45564a81884f93b94f1a61bfac406737276b0fa7406adf65139d1fb77cb24b2587', 'Epona', 'Horse', 36, '../../database/photoDbSim/avatars/Epona-Avatar.png'),
+   ('Super Mario', '55980233229d4fc1dd250e03c3768fbe:eb31d8fffd7980db857b7f231472ad887ec2a6469fcb5b2a3da1f3d010a181897e63d0c89c0d643f766366a63c2e629b3c7ea1aa6b34ddb3d7a2aebd76b4d5a1', 'Mario', 'Mario', 31, '../../database/photoDbSim/avatars/Mario-Avatar.jpg'),
+   ('Player 2', '578406969fc6a46dcdc8263da4e2960b:d291b9953c7e6f780688f70172e6bfb84e3b8749085406c15f6972ea8d640d6f9524395e3fb4cf7b13d2a96c80d5801de08c5d0c02ad7e7fd98543ff1399b8e6', 'Luigi', 'Mario', 25, '../../database/photoDbSim/avatars/luigi-circle.jpg'),
+   ('Toadstool', 'd3b31f3527b2790e00269ef96fac25ab:bfc88ed6fcc0bd7749f49522c33adf3e09fc25a06ac623c97912f4ade3f78bac4eaf9daa06346c9ca6d2ab06c2d068423fa2cea6a0af08f3ec87dadbe7c86c05', 'Princess', 'Peach', 21, '../../database/photoDbSim/avatars/Peach-Avatar.jpg'),
+   ('TheVeryBest', 'dfc166f1e4f535ee560cca2a643b9676:75b401811a4b6438a1642b8c412ac010c2832276f67f8760c30a5df18445fc8476f618dbba4cb8702bc2edc72106bc0979cb0b661628e4e99b3b1045e7759564', 'Ash', 'Ketchum', 14, '../../database/photoDbSim/avatars/Ash-Avatar.png'),
+   ('StarGirl', 'f916dff0c1962a8bcab71a28049c2116:5f866c18aad2122afb725f241730f89d3b3338284bc21a7d0ef7dd77168e44ac53026a0cd3d7571ebe2781d9a372327a535fca2af1238ba57632fab9f83bb5e8', 'Misty', 'Mysterious', 15, '../../database/photoDbSim/avatars/Misty_Burnt_Bike.png'),
+   ('RockMaster', '0bfbeeac729a54d7b119e9c4e82ff960:e5d2d042abf56b3244cbde208530ec223d22e47170c345d2c0ac699a9f4f454e46f517be1f49090fa2723374a9219a26fe244412301621659145353be569e123', 'Brock', 'Sampson', 19, '../../database/photoDbSim/avatars/brockcharacter.jpg');
 
 INSERT INTO posts
    (poster_id, body)
