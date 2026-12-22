@@ -3,19 +3,21 @@
   "version": "1.0.0-alpha",
   "description": "holDING is a massive social network consisting of micro social networks intersecting at the users, for the users.",
   "main": "app.js",
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "start": "node app.js",
-    "dev": "nodemon app.js",
+    "dev": "node --watch app.js",
     "quick_install": "psql -f ../database/holding_db.sql && npm install && npm start"
   },
   "keywords": [],
   "author": "Douglas MacKrell, Briahana Maugé, Joseph P. Pasaoa, and Kathy Puma",
   "license": "ISC",
   "dependencies": {
-    "cors": "^2.8.5",
+    "cors": "^2.8.6",
     "express": "^4.17.1",
-    "nodemon": "^2.0.1",
     "pg-promise": "^9.3.3"
   }
 }
