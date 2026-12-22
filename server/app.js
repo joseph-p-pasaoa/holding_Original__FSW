@@ -19,9 +19,13 @@ const cors = require('cors');
 
 
 /* SERVER INIT */
-app.listen(port, () => {
-    log(`Holding Server is now listening on port ${port}. Carpe diem.`);
-});
+// local only: there are no sessions, so other machines must not reach this API
+if (require.main === module) {
+    app.listen(port, '127.0.0.1', () => {
+        log(`Holding Server is now listening on port ${port}. Carpe diem.`);
+    });
+}
+module.exports = app;
 
 
 /* MAIN ROUTING */
