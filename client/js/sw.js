@@ -53,7 +53,10 @@ const initHoldsDropper = async () => {
       makingOpt.value = holdObj.hold_id;
       if (presentHold === holdObj.hold_id) {
         makingOpt.selected = "selected";
-        document.querySelector('#marquee').innerHTML = `Welcome <strong>${holdObj.username}</strong> to<br /><em>${holdObj.name}</em>`;
+        const marquee = document.querySelector('#marquee');
+        marquee.innerHTML = `Welcome <strong></strong> to<br /><em></em>`;
+        marquee.querySelector('strong').textContent = holdObj.username; // user-chosen, so never parsed as HTML
+        marquee.querySelector('em').textContent = holdObj.name;
         document.querySelector('#aboutHold').innerHTML = `<h3>${holdObj.name}</h3>${holdObj.description}`;
       }
       dropperSelect.appendChild(makingOpt);

@@ -66,7 +66,8 @@ async function loadUsers() {
         // holdsDescriptionDiv.appendChild(holdsDescription)
         let titleOfPageDiv = document.querySelector("#marquee")
 
-        titleOfPageDiv.innerHTML = `Welcome <strong>${acutalUsename}</strong>! These are  <br> <em> All of your friends</em> `
+        titleOfPageDiv.innerHTML = `Welcome <strong></strong>! These are  <br> <em> All of your friends</em> `
+        titleOfPageDiv.querySelector('strong').textContent = acutalUsename
     } else {
         let allUsersFromSpecificHold = await axios.get(`http://localhost:11000/holds/${holdValue}`)
         usersFromHold = allUsersFromSpecificHold.data.body
