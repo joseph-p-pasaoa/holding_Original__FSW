@@ -13,13 +13,14 @@ const express = require('express');
 const router = express.Router();
 // Database 
 const db = require('../db.js');
+const { USER_COLUMNS, HOLD_COLUMNS } = require('../columns.js');
 
 
 /* MIDDLEWARE */
 
 const holdUsers = async (req, res) => {
   try{
-    let selectQuery = `SELECT * FROM users 
+    let selectQuery = `SELECT ${USER_COLUMNS}, user_holds.*, ${HOLD_COLUMNS} FROM users 
     INNER JOIN user_holds ON users.user_id = user_holds.holds_user_id 
     INNER JOIN holds ON user_holds.holds_hold_id = holds.hold_id 
     WHERE holds.hold_id = $1;`

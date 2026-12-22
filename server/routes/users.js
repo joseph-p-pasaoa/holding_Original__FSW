@@ -13,12 +13,13 @@ const express = require('express');
 const router = express.Router();
 // Database 
 const db = require('../db.js');
+const { USER_COLUMNS, HOLD_COLUMNS } = require('../columns.js');
 
 
 /* MIDDLEWARE */
 const middleWare = async (req, res, next) => {
   try {
-    let response = await db.any("SELECT * FROM users;");
+    let response = await db.any(`SELECT ${USER_COLUMNS} FROM users;`);
     res.json({
       status: "success",
       message: req.get('host') + req.originalUrl,
@@ -38,7 +39,7 @@ const middleWare = async (req, res, next) => {
 const allUserAndHold= async (req, res, next) => {
   try {
     // let response = await db.any("SELECT * FROM users;");
-    let response = await db.any(`SELECT users.*, holds.*
+    let response = await db.any(`SELECT ${USER_COLUMNS}, ${HOLD_COLUMNS}
     FROM  user_holds
             INNER JOIN users ON  user_holds.holds_user_id = users.user_id 
             INNER JOIN holds ON user_holds.holds_hold_id = holds.hold_id`);
@@ -60,7 +61,7 @@ const allUserAndHold= async (req, res, next) => {
 
 const singleUser = async (req, res) => {
   try {
-    let selectQuery = `SELECT * FROM users WHERE user_id = $1`
+    let selectQuery = `SELECT ${USER_COLUMNS} FROM users WHERE user_id = $1`
     // let selectQuery = `SELECT users.firstname, users.lastname, users.username AS username, users.age, users.avatar, holds.*
     // FROM  user_holds
     //         INNER JOIN users ON  user_holds.holds_user_id = users.user_id 
@@ -83,7 +84,7 @@ const singleUser = async (req, res) => {
 const singleUserHolds = async (req, res) => {
   try {
     // let selectQuery = `SELECT * FROM users WHERE user_id = $1`
-    let selectQuery = `SELECT users.firstname, users.lastname, users.username AS username, users.age, users.avatar, holds.*
+    let selectQuery = `SELECT users.firstname, users.lastname, users.username AS username, users.age, users.avatar, ${HOLD_COLUMNS}
     FROM  user_holds
             INNER JOIN users ON  user_holds.holds_user_id = users.user_id 
             INNER JOIN holds ON user_holds.holds_hold_id = holds.hold_id

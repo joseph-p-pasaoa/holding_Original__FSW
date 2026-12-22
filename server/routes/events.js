@@ -13,12 +13,13 @@ const express = require('express');
     const router = express.Router();
 // Database 
 const db = require('../db.js');
+const { USER_COLUMNS } = require('../columns.js');
 
 
 /* MIDDLEWARE */
 const middleWare = async (req, res, next) => {
   try {
-    let response = await db.any("SELECT * FROM users;");
+    let response = await db.any(`SELECT ${USER_COLUMNS} FROM users;`);
     res.json({
         status: "success",
         message: req.get('host') + req.originalUrl,

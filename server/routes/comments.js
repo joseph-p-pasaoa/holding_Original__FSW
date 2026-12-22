@@ -15,6 +15,7 @@ const express = require('express');
 const router = express.Router();
 // Database 
 const db = require('../db.js');
+const { USER_COLUMNS } = require('../columns.js');
 
 
 /* MIDDLEWARE */
@@ -42,7 +43,7 @@ const getAllCommentsFromASinglePost = async (req, res) => {
   try {
     let post_id = req.params.post_id
     let insertQuery = `
-    SELECT * FROM comments INNER JOIN users ON comments.commenter_id = users.user_id 
+    SELECT comments.*, ${USER_COLUMNS} FROM comments INNER JOIN users ON comments.commenter_id = users.user_id 
     WHERE post_id = $1 ORDER BY (comment_id);`
     let CommentsSinglePost = await db.any(insertQuery, post_id)
 
