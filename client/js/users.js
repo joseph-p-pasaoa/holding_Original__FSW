@@ -182,7 +182,7 @@ async function searchUser() {
         for (let i = 0; i < sameid.length; i++) {
             let responseSearch = await axios.get(`http://localhost:11000/users/${sameid[i]}`)
             responseSearch.data.body.forEach((users) => {
-                title.innerHTML = `Results for: ${userName}`;
+                title.textContent = `Results for: ${userName}`;
 
                 let searchDiv = document.createElement('div')
                 searchDiv.className = "searchResultsDiv"
@@ -219,7 +219,7 @@ async function searchUser() {
             })
         }
     } else {
-        title.innerHTML = `No Results Found For:  ${userName}`;
+        title.textContent = `No Results Found For:  ${userName}`;
 
     }
 }

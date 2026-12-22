@@ -57,7 +57,9 @@ const initHoldsDropper = async () => {
         marquee.innerHTML = `Welcome <strong></strong> to<br /><em></em>`;
         marquee.querySelector('strong').textContent = holdObj.username; // user-chosen, so never parsed as HTML
         marquee.querySelector('em').textContent = holdObj.name;
-        document.querySelector('#aboutHold').innerHTML = `<h3>${holdObj.name}</h3>${holdObj.description}`;
+        const aboutTitle = document.createElement('h3');
+        aboutTitle.textContent = holdObj.name;
+        document.querySelector('#aboutHold').replaceChildren(aboutTitle, holdObj.description);
       }
       dropperSelect.appendChild(makingOpt);
     }
