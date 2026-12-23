@@ -156,23 +156,6 @@ const logIn = async (req, res) => {
   }
 }
 
-const removeUser = async (req, res) => {
-  try {
-
-    let deleteQuery = `DELETE FROM users WHERE user_id = $1`
-    await db.none(deleteQuery, parseInt(req.params.id));
-
-    res.json({
-      message: `User was successfully deleted!`
-    });
-  } catch (error) {
-    res.json({
-      message: `There was an error!`
-    });
-  }
-}
-
-
 /* ROUTES */
 router.get("/", middleWare); // get all users
 router.get("/holds/",allUserAndHold)//get all users and the holds they are in 
@@ -181,7 +164,6 @@ router.get("/:id", singleUser); //get single user
 router.get("/holds/:id", singleUserHolds); //get single user based on hold
 router.post("/", addUser); // add a user
 router.post("/login", logIn); // check a username and password
-router.delete("/:id", removeUser); // delete a user
 
 
 

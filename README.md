@@ -46,6 +46,6 @@ The original code is at the [`original-2019`](https://github.com/joseph-p-pasaoa
 + With the database seeded, run the tests with `npm test` in `server`
 
 ## Security Note
-This is a local demo. It has no sessions: any request can act as any user, and the `user_id sim` box does that on purpose. The server listens on localhost only. Do not deploy it as it is.
+This is a local demo. It has no sessions: any request can act as any user, and the `user_id sim` box does that on purpose. The server listens on localhost only. The API has no route that deletes a user. Do not deploy it as it is.
 
 ---
