@@ -89,6 +89,16 @@ describe('holds', () => {
   });
 });
 
+describe('account deletion', () => {
+  it('has no API route, so a request cannot delete a user', async () => {
+    const response = await fetch(`${baseUrl}/users/1`, { method: 'DELETE' });
+    assert.equal(response.status, 404);
+
+    const { total } = await db.one('SELECT count(*)::int AS total FROM users WHERE user_id = 1');
+    assert.equal(total, 1);
+  });
+});
+
 describe('logins', () => {
   it('returns the user id for a correct password', async () => {
     const response = await post('/users/login', { username: 'notsheik', password: 'Wisdom' });
